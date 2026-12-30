@@ -133,7 +133,7 @@ Cuando alguien comparte una nota desde la app, la API la guarda y el servicio `n
 
 La dirección vieja, `notas.azteya.tech`, sigue viva para siempre: los enlaces que ya se compartieron pasan a `publica.epigrapho.app` con una redirección 301, y `/api/*` responde ahí mismo, sin redirección, porque las apps instaladas hasta la v1.6.0 piden los versículos ahí. Las dos direcciones están en `deploy/Caddyfile`, y el registro DNS de `publica` es un A a la VM, en Hostinger.
 
-El mismo servicio entrega a las apps el texto de NTV, NBLA y NASB (`/api/verse`), porque las apps no llevan la llave de API.Bible. La web (`notas.epigrapho.app`) también lo pide, desde el navegador: Caddy le pone la cabecera CORS solo a ese origen y a `localhost`. La llave va en `.env` como `API_BIBLE_KEY`. Sin ella, esas tres traducciones caen a las que vienen en la app. Cada dirección puede pedir hasta 60 versículos nuevos por minuto, y cada versículo se guarda un día en memoria, para no gastar la cuota diaria de la llave.
+El mismo servicio entrega a las apps el texto de NTV, NBLA y NASB (`/api/verse`), porque las apps no llevan la llave de API.Bible. La web (`notas.epigrapho.app`) también lo pide, desde el navegador: Caddy le pone la cabecera CORS solo a ese origen y a `localhost`. La llave va en `.env` como `API_BIBLE_KEY`. Sin ella, esas tres traducciones caen a las que vienen en la app. La llave tiene 5000 llamadas al mes para toda la app. Por eso el servicio pide capítulos enteros, los guarda 30 días en el volumen `verses` y saca de ahí cada versículo; cada dirección puede pedir hasta 60 capítulos nuevos por minuto.
 
 ### Despublicar una nota reportada
 

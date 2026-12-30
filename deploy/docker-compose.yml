@@ -144,6 +144,9 @@ services:
       PUBLIC_URL: https://publica.epigrapho.app
       # NTV, NBLA and NASB for the desktop app, which carries no key.
       API_BIBLE_KEY: ${API_BIBLE_KEY:-}
+    volumes:
+      # Their chapters, kept 30 days: the key has 5000 calls a month.
+      - verses:/home/bun/verses
 
   caddy:
     image: caddy:2.10.2-alpine
@@ -184,3 +187,4 @@ volumes:
   s3data:
   caddydata:
   caddyconfig:
+  verses:
